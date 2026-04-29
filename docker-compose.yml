@@ -1,0 +1,28 @@
+services:
+  # Base de datos local efímera para desarrollo
+  db:
+    image: postgres:15-alpine
+    container_name: uce_postgres_db
+    environment:
+      POSTGRES_USER: ${DB_USER:-admin}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-admin123}
+      POSTGRES_DB: ${DB_NAME:-impacto_becas}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  # Nuestro motor ETL
+  etl:
+    build: .
+    container_name: uce_etl_worker
+    depends_on:
+      - db
+    env_file:
+      - .env
+    # Mantenemos el contenedor vivo para poder entrar a ejecutar scripts manualmente durante el desarrollo
+    command: tail -f /dev/null 
+
+volumes:
+  postgres_data:
