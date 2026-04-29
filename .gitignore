@@ -1,0 +1,19 @@
+# Entornos y caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Variables de entorno (CRÍTICO)
+.env
+
+# Archivos de datos locales y logs
+data/
+*.csv
+*.xlsx
+*.log
+
+# Entornos de IDEs
+.vscode/
+.idea/
